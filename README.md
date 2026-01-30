@@ -99,15 +99,64 @@ lightning-rod-solana/
 ├── tests/
 │   ├── inco-token.ts         # Standard token tests
 │   └── inco-token-2022.ts    # Token 2022 tests
+├── examples/
+│   ├── payment-processor/    # CPI integration example
+│   └── client-integration/   # React/TypeScript examples
+├── docs/
+│   ├── INTEGRATION_GUIDE.md  # Complete integration guide
+│   └── deploy.md
 └── ...
 ```
+
+## Integration & Usage
+
+### Using Confidential Tokens in Your Project
+
+This repository provides a complete confidential token program that you can integrate into your Solana dApps:
+
+- **[Integration Guide](docs/INTEGRATION_GUIDE.md)** - Complete guide for using confidential tokens
+- **[Payment Processor Example](examples/payment-processor/)** - Program-to-program CPI integration
+- **[Client Examples](examples/client-integration/)** - React hooks and components for dApps
+
+### Quick Integration Examples
+
+**Client-Side (TypeScript/React):**
+```typescript
+import { useConfidentialToken } from './useConfidentialToken';
+
+function MyWallet() {
+  const { transfer, decryptBalance } = useConfidentialToken();
+  
+  // Transfer confidential tokens
+  await transfer(fromAccount, toAccount, encryptedAmount);
+  
+  // Decrypt balance (client-side only)
+  const balance = await decryptBalance(account, decryptionKey);
+}
+```
+
+**Program-to-Program (Rust CPI):**
+```rust
+use inco_token::cpi::accounts::Transfer;
+
+// Transfer confidential tokens via CPI
+let cpi_ctx = CpiContext::new(inco_token_program, cpi_accounts);
+inco_token::cpi::transfer(cpi_ctx, encrypted_amount)?;
+```
+
+See the [Integration Guide](docs/INTEGRATION_GUIDE.md) for complete examples including:
+- Payment processors
+- DeFi protocols (lending, swaps)
+- NFT marketplaces
+- Gaming economies
+- Privacy coins
 
 ## Dependencies
 
 ### Rust (Program)
 - `anchor-lang` 0.31.1
 - `anchor-spl` 0.31.1  
-- `inco-lightning` 0.1.2
+- `inco-lightning` 0.1.4
 
 ### TypeScript (Tests/Client)
 - `@coral-xyz/anchor`

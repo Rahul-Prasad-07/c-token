@@ -1,0 +1,25 @@
+[package]
+name = "payment-processor"
+version = "0.1.0"
+description = "Example payment processor using Inco confidential tokens"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "payment_processor"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = "0.31.1"
+inco-lightning = "0.1.4"
+
+[dependencies.inco-token]
+path = "../../../programs/inco-token"
+features = ["cpi"]

@@ -16,7 +16,7 @@ pub use associated_token::*;
 pub use metadata::*;
 pub use token_2022::*;
 
-declare_id!("4cyJHzecVWuU2xux6bCAPAhALKQT8woBh4Vx3AGEGe5N");
+declare_id!("9y5V6sxRGNGCEWETbfuZFjpZPFn7CRCSrcn5rgZbCvSn");
 
 // ========== SHARED TYPES ==========
 
